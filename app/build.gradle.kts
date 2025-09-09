@@ -24,6 +24,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            isDebuggable = true
+            buildConfigField("String", "BASE_URL", "\"http://192.168.86.118:52134/\"")
+            buildConfigField("boolean", "IS_DEBUGGABLE", "true")
+        }
+
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -37,17 +43,17 @@ android {
 
         create("local") {
             dimension = "environment" // ✅ Kotlin DSL style
-            buildConfigField("String", "BASE_URL", "\"https://10.1.5.113:52134\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.1.5.118:52134\"")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("staging") {
             dimension = "environment" // ✅ Kotlin DSL style
-            buildConfigField("String", "BASE_URL", "\"https://staging.example.com\"")
+            buildConfigField("String", "BASE_URL", "\"http://staging.example.com\"")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("production") {
             dimension = "environment"
-            buildConfigField("String", "BASE_URL", "\"https://prod.example.com\"")
+            buildConfigField("String", "BASE_URL", "\"http://prod.example.com\"")
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -92,5 +98,7 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.10.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
 
 }
