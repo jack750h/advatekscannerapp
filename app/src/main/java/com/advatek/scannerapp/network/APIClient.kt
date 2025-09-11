@@ -97,7 +97,7 @@ class APIClient(private val db: ScannerDB) {
         var allSuccessful = true
 
         // Order Headers
-        val orderHeaders = safeApiCall(context) { apiService.getOrderHeaders() }
+        val orderHeaders = safeApiCall(context) { RetrofitClient.apiService.getOrderHeaders() }
         orderHeaders.onSuccess { headers ->
             db.orderHeaderDao().deleteEverything()
             headers.forEach { item ->
@@ -108,7 +108,7 @@ class APIClient(private val db: ScannerDB) {
         }
 
         // Order Details
-        val orderDetails = safeApiCall(context) { apiService.getOrderDetails() }
+        val orderDetails = safeApiCall(context) { RetrofitClient.apiService.getOrderDetails() }
         orderDetails.onSuccess { details ->
             db.orderDetailDao().deleteEverything()
             details.forEach {
@@ -124,7 +124,7 @@ class APIClient(private val db: ScannerDB) {
         }
 
         // Order Pallets
-        val pallets = safeApiCall(context) { apiService.getOrderPalletDetails() }
+        val pallets = safeApiCall(context) { RetrofitClient.apiService.getOrderPalletDetails() }
         pallets.onSuccess { data ->
             db.ordePalletDetailDao().deleteEverything()
             data.forEach {
@@ -140,7 +140,7 @@ class APIClient(private val db: ScannerDB) {
         }
 
         // Count Headers
-        val countHeaders = safeApiCall(context) { apiService.getCountHeaders() }
+        val countHeaders = safeApiCall(context) { RetrofitClient.apiService.getCountHeaders() }
         countHeaders.onSuccess { headers ->
             db.countHeaderDao().deleteEverything()
             headers.forEach { item ->
@@ -151,7 +151,7 @@ class APIClient(private val db: ScannerDB) {
         }
 
         // Count Details
-        val countDetails = safeApiCall(context) { apiService.getCountHeaderDetails() }
+        val countDetails = safeApiCall(context) { RetrofitClient.apiService.getCountHeaderDetails() }
         countDetails.onSuccess { details ->
             db.countDetailDao().deleteEverything()
             details.forEach { item ->
@@ -162,7 +162,7 @@ class APIClient(private val db: ScannerDB) {
         }
 
         // Pallet List
-        val palletList = safeApiCall(context) { apiService.getPallets() }
+        val palletList = safeApiCall(context) { RetrofitClient.apiService.getPallets() }
         palletList.onSuccess { pallet ->
             db.palletDao().deleteEverything()
             pallet.forEach { item ->
@@ -191,7 +191,7 @@ class APIClient(private val db: ScannerDB) {
                 countDetailID = local.countDetailID,
                 sent = local.sent
             )
-            val response = apiService.insertCountDetail(apiModel)
+            val response = RetrofitClient.apiService.insertCountDetail(apiModel)
             if (response.isSuccessful) {
                 db.countDetailDao().updateSentStatus(local.countDetailID)
             } else {
@@ -208,7 +208,7 @@ class APIClient(private val db: ScannerDB) {
                 countHeaderID = local.countHeaderID,
                 sent = local.sent
             )
-            val response = apiService.insertCountHeader(apiModel)
+            val response = RetrofitClient.apiService.insertCountHeader(apiModel)
             if (response.isSuccessful) {
                 db.countHeaderDao().updateSentStatus(local.countHeaderID)
             } else {
@@ -225,7 +225,7 @@ class APIClient(private val db: ScannerDB) {
                 recordDateTime = local.recordDateTime,
                 sent = local.sent
             )
-            val response = apiService.insertInventory(apiModel)
+            val response = RetrofitClient.apiService.insertInventory(apiModel)
             if (response.isSuccessful) {
                 db.inventoryDao().updateSentStatus(local.palletNumber)
             } else {
@@ -244,7 +244,7 @@ class APIClient(private val db: ScannerDB) {
                 recordDateTime = local.recordDateTime,
                 sent = local.sent
             )
-            val response = apiService.updateOrderHeader(apiModel)
+            val response = RetrofitClient.apiService.updateOrderHeader(apiModel)
             if (response.isSuccessful) {
                 db.orderHeaderDao().updateSentStatus(local.orderID)
             } else {
@@ -263,7 +263,7 @@ class APIClient(private val db: ScannerDB) {
                 scanned = local.scanned,
                 sent = local.sent
             )
-            val response = apiService.updateOrderPalletDetail(apiModel)
+            val response = RetrofitClient.apiService.updateOrderPalletDetail(apiModel)
             if (response.isSuccessful) {
                 db.ordePalletDetailDao().updateSentStatus(local.orderPalletDetailID)
             } else {
@@ -274,7 +274,7 @@ class APIClient(private val db: ScannerDB) {
         // Send Pallet Data
         val palletList = db.palletDao().getAllForExport()
         for (pallet in palletList) {
-            val response = apiService.insertBreakPallet(PalletRequest(
+            val response = RetrofitClient.apiService.insertBreakPallet(PalletRequest(
                 pallet.palletID,
                 pallet.palletNumber,
                 pallet.caseQuantity,
@@ -292,7 +292,7 @@ class APIClient(private val db: ScannerDB) {
 
     suspend fun addCycleCount(context: Context, header: CountHeader): Boolean {
         return try {
-            val result = safeApiCall(context) { apiService.insertCountHeader(header) }
+            val result = safeApiCall(context) { RetrofitClient.apiService.insertCountHeader(header) }
 
             result.onSuccess {
                 // Save locally only if API succeeded
@@ -313,7 +313,7 @@ class APIClient(private val db: ScannerDB) {
 
     suspend fun breakPallet(context: Context, pallet: PalletRequest): Boolean {
         return try {
-            val result = safeApiCall(context) { apiService.insertBreakPallet(pallet) }
+            val result = safeApiCall(context) { RetrofitClient.apiService.insertBreakPallet(pallet) }
 
             result.onSuccess {
                 // Save locally only if API succeeded

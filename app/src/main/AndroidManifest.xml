@@ -18,7 +18,7 @@
 
     <application
         android:allowBackup="true"
-        android:name=".AdvatekScannerApp"
+        android:name="com.advatek.scannerapp.AdvatekScannerApp"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
