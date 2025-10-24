@@ -55,7 +55,7 @@ fun NavigationGraph(navController: NavHostController, modifier: Modifier = Modif
             )
 
             val viewModel: OrderDetailsViewModel = viewModel(
-                factory = GenericViewModelFactory { OrderDetailsViewModel(app.orderPalletDetailDAO, app.orderHeaderDAO, mOrderId ?: "", barcodeViewModel) }
+                factory = GenericViewModelFactory { OrderDetailsViewModel(app.orderPalletDetailDAO, app.orderHeaderDAO, app.palletDAO, mOrderId ?: "", barcodeViewModel) }
             )
 
             OrderDetailsScreen(

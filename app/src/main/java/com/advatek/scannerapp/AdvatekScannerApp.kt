@@ -27,6 +27,7 @@ class AdvatekScannerApp: Application() {
     val countHeaderDAO by lazy { database.countHeaderDao() }
     val countDetailDAO by lazy { database.countDetailDao() }
     val palletDAO by lazy { database.palletDao() }
+    val productDAO by lazy { database.productDao() }
     
     companion object {
         lateinit var database: ScannerDB

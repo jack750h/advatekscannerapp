@@ -8,11 +8,11 @@ import com.advatek.scannerapp.models.OrderHeader
 
 @Dao
 interface OrderHeaderDAO {
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrderHeader(order: OrderHeader)
 
-    @Query("INSERT INTO OrderHeader(OrderID, ClientID, TrailerNumber, RecordDateTime, Completed, Sent) VALUES (:orderID, :clientID, :trailerNumber, :recordDateTime, :completed, 0)")
-    fun insertOrder(orderID: Int, clientID: Int, trailerNumber: String, recordDateTime: String, completed: Boolean)
+    @Query("INSERT INTO OrderHeader(OrderID, ClientID, TrailerNumber, PO_Number, RecordDateTime, Completed, Sent) VALUES (:orderID, :clientID, :trailerNumber, :poNumber, :recordDateTime, :completed, 0)")
+    fun insertOrder(orderID: Int, clientID: Int, trailerNumber: String, poNumber: String, recordDateTime: String, completed: Boolean)
 
     @Query("SELECT * FROM OrderHeader WHERE Completed = 0")
     suspend fun getAllOrderHeaders(): List<OrderHeader>
@@ -37,4 +37,7 @@ interface OrderHeaderDAO {
 
     @Query("UPDATE OrderHeader SET Completed = 1 WHERE OrderID = :orderID")
     suspend fun markAsComplete(orderID: Int) : Int
+
+    @Query("SELECT * FROM OrderHeader WHERE OrderID = :orderID")
+    suspend fun getOrderHeader(orderID: Int): OrderHeader
 }

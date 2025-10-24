@@ -22,8 +22,9 @@ fun CountDetailsScreen(
     onBack: () -> Unit
 ) {
     val countDetails by viewModel.countDetails.collectAsState() // Flow or LiveData in ViewModel
-    var storageBarcode by remember { mutableStateOf("") }
-    var palletNumber by remember { mutableStateOf("") }
+
+    val storageBarcode by viewModel.storageBarcode.collectAsState()
+    val palletNumber by viewModel.palletNumber.collectAsState()
 
     Scaffold { padding ->
         Box(
@@ -45,25 +46,23 @@ fun CountDetailsScreen(
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedTextField(
                     value = palletNumber,
-                    onValueChange = { palletNumber = it },
+                    onValueChange = { viewModel.onPalletNumberChange(it) },
                     label = { Text("Pallet Number") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(45.dp)
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 OutlinedTextField(
                     value = storageBarcode,
-                    onValueChange = { storageBarcode = it },
+                    onValueChange = { viewModel.onStorageBarcodeChange(it) },
                     label = { Text("Storage Barcode") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(45.dp)
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 // Save button
                 Button(

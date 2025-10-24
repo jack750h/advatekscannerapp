@@ -25,6 +25,12 @@ class CycleCountDetailViewModel(
     // State for headers (like batches of counts)
     val cycleCounts = mutableStateListOf<CountHeader>()
 
+    private val _palletNumber = MutableStateFlow("")
+    val palletNumber: StateFlow<String> = _palletNumber
+
+    private var _storageBarcode = MutableStateFlow("")
+    var storageBarcode: StateFlow<String> = _storageBarcode
+
     private var _scanLotNumber = MutableStateFlow("")
     var scanLotNumber: StateFlow<String> = _scanLotNumber
 
@@ -37,8 +43,6 @@ class CycleCountDetailViewModel(
 
     // For input fields in UI
     val lotNumber = mutableStateOf("")
-    val palletNumber = mutableStateOf("")
-    val storageBarcode = mutableStateOf("")
 
     init {
         // Collect scanned barcodes from BarcodeViewModel
@@ -77,21 +81,33 @@ class CycleCountDetailViewModel(
     /**
      * Add a new detail row under a given header
      */
-    fun addCountDetail(countId: Int) {
-        if (palletNumber.value.isNotBlank() && storageBarcode.value.isNotBlank()) {
-            val newDetail = CountDetail(
-                countDetailID = (_countDetails.value.size + 1),
-                countHeaderID = countId,
-                palletNumber = palletNumber.value,
-                storageBarcode = storageBarcode.value,
-                recordDateTime = getCurrentDateTimeAsString(),
-                sent = false
-            )
-            _countDetails.value += newDetail
+    suspend fun addCountDetail(countId: Int) {
+        viewModelScope.launch {
+            if (palletNumber.value.isNotBlank() && storageBarcode.value.isNotBlank()) {
+                val newDetail = CountDetail(
+                    countDetailID = (_countDetails.value.size + 1),
+                    countHeaderID = countId,
+                    palletNumber = palletNumber.value,
+                    storageBarcode = storageBarcode.value,
+                    recordDateTime = getCurrentDateTimeAsString(),
+                    sent = false
+                )
 
-            palletNumber.value = ""
-            storageBarcode.value = ""
+                _countDetails.value += newDetail
+                countDetailDao.insertCountHeaderDetails(newDetail)
+                _palletNumber.value = ""
+                _storageBarcode.value = ""
+            }
         }
+
+    }
+
+    fun onStorageBarcodeChange(value: String) {
+        _storageBarcode.value = value
+    }
+
+    fun onPalletNumberChange(value: String) {
+        _palletNumber.value = value
     }
 
     /**

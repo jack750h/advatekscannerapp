@@ -28,7 +28,7 @@ fun MainScreen() {
         BottomNavItem("Pallet", "pallets", Icons.Default.Warehouse),
         BottomNavItem("Orders", "orders", Icons.Default.List),
         BottomNavItem("Cycles", "cycles", Icons.Default.Refresh),
-        BottomNavItem("Break Pallet", "break_pallet", ImageVector.vectorResource(id = R.drawable.ic_break_pallet)),
+        BottomNavItem("Break", "break_pallet", ImageVector.vectorResource(id = R.drawable.ic_break_pallet)),
         BottomNavItem("Settings", "settings", Icons.Default.Settings)
     )
 

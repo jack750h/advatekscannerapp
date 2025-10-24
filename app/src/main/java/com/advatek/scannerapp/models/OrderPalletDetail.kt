@@ -16,3 +16,25 @@ data class OrderPalletDetail(
     @ColumnInfo(name = "Scanned")var scanned: Boolean,
     @ColumnInfo(name = "Sent")var sent: Boolean
 )
+
+data class OrderPalletWithProduct(
+    val productID: Int,
+    val productCode: String,
+    val productName: String,
+    val casesPerPallet: Int?,
+    val daysBestBefore: Int?,
+    val enabled: Boolean,
+    val palletNumber: String,
+    val caseQuantity: Int,
+    val inventoryLocationID: String,
+    val scanned: Boolean,
+    val sent: Boolean
+)
+
+data class ProductWithPallets(
+    val productID: Int,
+    val productName: String,
+    val pallets: List<OrderPalletWithProduct>,
+    val totalCaseQuantity: Int
+)
+

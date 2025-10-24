@@ -8,6 +8,7 @@ import com.advatek.scannerapp.models.OrderHeader
 import com.advatek.scannerapp.models.OrderPalletDetail
 import com.advatek.scannerapp.models.Pallet
 import com.advatek.scannerapp.models.PalletRequest
+import com.advatek.scannerapp.models.Product
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
@@ -56,4 +57,8 @@ interface APIService {
 
     @GET("api/orderHeaders")
     suspend fun testConnection(): Response<Unit>
+
+    @GET("api/getProducts")
+    suspend fun getProducts(): Response<List<Product>>
+
 }

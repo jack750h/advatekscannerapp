@@ -58,4 +58,7 @@ interface PalletDAO {
 
     @Query("SELECT * FROM Pallet WHERE Sent = 0")
     fun getAllForExport() : List<Pallet>
+
+    @Query("SELECT PalletNumber FROM Pallet WHERE OrderID = :orderID")
+    fun getPalletNumbers(orderID: Int): List<String>
 }

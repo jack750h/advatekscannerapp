@@ -101,7 +101,14 @@ class APIClient(private val db: ScannerDB) {
         orderHeaders.onSuccess { headers ->
             db.orderHeaderDao().deleteEverything()
             headers.forEach { item ->
-                db.orderHeaderDao().insertOrderHeader(item)
+                db.orderHeaderDao().insertOrder(
+                    orderID = item.orderID,
+                    clientID = item.clientID,
+                    trailerNumber = item.trailerNumber,
+                    poNumber = item.pO_Number ?: "",
+                    recordDateTime = item.recordDateTime,
+                    completed = item.completed
+                )
             }
         }.onFailure {
             allSuccessful = false
@@ -168,6 +175,17 @@ class APIClient(private val db: ScannerDB) {
             pallet.forEach { item ->
                 item.sent = true
                 db.palletDao().insertPalletData(item)
+            }
+        }.onFailure {
+            allSuccessful = false
+        }
+
+        //Products
+        // Pallet List
+        val products = safeApiCall(context) { RetrofitClient.apiService.getProducts() }
+        products.onSuccess { product ->
+            product.forEach { item ->
+                db.productDao().insertProduct(item)
             }
         }.onFailure {
             allSuccessful = false
@@ -240,6 +258,7 @@ class APIClient(private val db: ScannerDB) {
                 orderID = local.orderID,
                 clientID = local.clientID,
                 trailerNumber = local.trailerNumber,
+                pO_Number = local.pO_Number,
                 completed = local.completed,
                 recordDateTime = local.recordDateTime,
                 sent = local.sent

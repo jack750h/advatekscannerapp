@@ -12,6 +12,7 @@ import com.advatek.scannerapp.data.dao.OrderDetailDAO
 import com.advatek.scannerapp.data.dao.OrderHeaderDAO
 import com.advatek.scannerapp.data.dao.OrderPalletDetailDAO
 import com.advatek.scannerapp.data.dao.PalletDAO
+import com.advatek.scannerapp.data.dao.ProductDAO
 import com.advatek.scannerapp.models.CountDetail
 import com.advatek.scannerapp.models.CountHeader
 import com.advatek.scannerapp.models.ErrorLog
@@ -20,6 +21,7 @@ import com.advatek.scannerapp.models.OrderDetail
 import com.advatek.scannerapp.models.OrderHeader
 import com.advatek.scannerapp.models.OrderPalletDetail
 import com.advatek.scannerapp.models.Pallet
+import com.advatek.scannerapp.models.Product
 
 @Database(
     [
@@ -30,9 +32,10 @@ import com.advatek.scannerapp.models.Pallet
         OrderHeader::class,
         OrderDetail::class,
         OrderPalletDetail::class,
-        Pallet::class
+        Pallet::class,
+        Product::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 
@@ -46,6 +49,7 @@ abstract class ScannerDB : RoomDatabase() {
     abstract fun countHeaderDao(): CountHeaderDAO
     abstract fun countDetailDao(): CountDetailDAO
     abstract fun palletDao(): PalletDAO
+    abstract fun productDao(): ProductDAO
 
     companion object {
         @Volatile
