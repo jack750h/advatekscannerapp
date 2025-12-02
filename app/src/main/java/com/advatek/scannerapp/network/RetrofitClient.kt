@@ -120,9 +120,9 @@ object RetrofitClient {
     private const val ENVIRONMENT_KEY = "env"
 
     enum class Environment(val label: String, val url: String, isDebuggable: Boolean) {
-        PRODUCTION("Production", BuildConfig.BASE_URL, BuildConfig.IS_DEBUGGABLE),
-        STAGING("Staging", "http://192.168.1.50:8080", BuildConfig.IS_DEBUGGABLE),
-        DEVELOPMENT("Development", "http://10.0.2.2:5000", BuildConfig.IS_DEBUGGABLE)
+        PRODUCTION("Production", BuildConfig.BASE_URL, false),
+        STAGING("Staging", "http://192.168.99.63/", true),
+        DEVELOPMENT("Development", "http://10.1.5.174:52134/", true)
     }
 
     private var prefs: SharedPreferences? = null

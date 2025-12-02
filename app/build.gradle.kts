@@ -17,8 +17,8 @@ android {
         applicationId = "com.advatek.scannerapp"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -26,12 +26,13 @@ android {
     buildTypes {
         debug {
             isDebuggable = true
-            buildConfigField("String", "BASE_URL", "\"http://192.168.86.118:52134/\"")
+            buildConfigField("String", "BASE_URL", "\"http://192.168.99.63/\"")
             buildConfigField("boolean", "IS_DEBUGGABLE", "true")
         }
 
         release {
             isMinifyEnabled = false
+            buildConfigField("String", "BASE_URL", "\"http://192.168.99.63/\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -43,17 +44,17 @@ android {
 
         create("local") {
             dimension = "environment" // ✅ Kotlin DSL style
-            buildConfigField("String", "BASE_URL", "\"http://10.1.5.118:52134\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.1.5.174:52134/\"")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("staging") {
             dimension = "environment" // ✅ Kotlin DSL style
-            buildConfigField("String", "BASE_URL", "\"http://staging.example.com\"")
+            buildConfigField("String", "BASE_URL", "\"http://192.168.99.63/\"")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("production") {
             dimension = "environment"
-            buildConfigField("String", "BASE_URL", "\"http://prod.example.com\"")
+            buildConfigField("String", "BASE_URL", "\"http://192.168.99.63/\"")
             signingConfig = signingConfigs.getByName("debug")
         }
     }

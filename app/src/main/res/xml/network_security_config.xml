@@ -3,5 +3,6 @@
     <base-config cleartextTrafficPermitted="true" />
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">10.1.5.152</domain>
+        <domain includeSubdomains="true">192.168.99.63</domain>
     </domain-config>
 </network-security-config>

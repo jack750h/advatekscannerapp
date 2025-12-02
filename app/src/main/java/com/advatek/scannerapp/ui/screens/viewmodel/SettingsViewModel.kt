@@ -97,7 +97,7 @@ class SettingsViewModel() : ViewModel() {
             try {
                 _lastSyncStatus.value = "🔄 Sync in progress..."
                 //kotlinx.coroutines.delay(2000)
-                val result = apiClient.syncData(
+                val result = apiClient.syncronizeData(
                     context = context
                 )
                if (result) {
