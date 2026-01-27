@@ -19,6 +19,16 @@ class AdvatekScannerApp: Application() {
     private val handler = Handler(Looper.getMainLooper())  // Handler for scheduling
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
 
+    val database by lazy { ScannerDB.getDatabase(this) }
+    val inventoryDAO by lazy { database.inventoryDao() }
+    val orderHeaderDAO by lazy { database.orderHeaderDao() }
+    val orderDetailDAO by lazy { database.orderDetailDao() }
+    val orderPalletDetailDAO by lazy { database.ordePalletDetailDao() }
+    val countHeaderDAO by lazy { database.countHeaderDao() }
+    val countDetailDAO by lazy { database.countDetailDao() }
+    val palletDAO by lazy { database.palletDao() }
+    val productDAO by lazy { database.productDao() }
+    
     companion object {
         lateinit var database: ScannerDB
             private set
@@ -46,7 +56,7 @@ class AdvatekScannerApp: Application() {
 
     override fun onCreate() {
         super.onCreate()
-        database = ScannerDB.getDatabase(applicationContext)
+        //database = ScannerDB.getDatabase(applicationContext)
         Utilities.init(this)
         BarcodeScannerHelper.initialize(this)
         Logger.init(this)
