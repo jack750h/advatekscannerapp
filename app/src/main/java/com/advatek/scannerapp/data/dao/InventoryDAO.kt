@@ -17,4 +17,16 @@ interface InventoryDAO {
 
     @Query("SELECT * FROM Inventory WHERE Sent = 0")
     fun getAllForExport() : List<Inventory>
+
+    @Query("""
+    UPDATE Inventory
+    SET inventoryLocationID = :inventoryLocationID,
+        recordDateTime = :recordDateTime
+    WHERE palletNumber = :palletNumber
+""")
+    suspend  fun updatePalletLocation(
+        inventoryLocationID: String,
+        palletNumber: String,
+        recordDateTime: String
+    ): Int
 }

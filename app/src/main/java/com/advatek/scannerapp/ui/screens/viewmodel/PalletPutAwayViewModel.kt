@@ -71,14 +71,32 @@ class PalletPutAwayViewModel(
             _errorMessage.value = "❌ You must enter a Pallet Number!"
             return
         }
-
+        /*
+        * 01-13-26 -  update to fix the issue in moving pallet to another location.
+        * */
         viewModelScope.launch {
+
             val palletExists = withContext(Dispatchers.IO) {
                 inventoryDAO.getPalletNumberCount(pallet)
             }
 
             if (palletExists > 0) {
-                _errorMessage.value = "❌ This pallet is already in inventory!"
+
+                val rowsUpdated = inventoryDAO.updatePalletLocation(
+                    location,
+                    pallet,
+                    getCurrentDateTimeAsString()
+                )
+
+                if (rowsUpdated > 0) {
+                    _errorMessage.value = "✅ Pallet updated successfully!"
+                    _inventoryLocationID.value = ""
+                    _palletNumber.value = ""
+                    _finishScreen.value = true
+                } else {
+                    _errorMessage.value = "❌ Failed to update pallet!"
+                }
+
                 return@launch
             }
 
@@ -90,16 +108,12 @@ class PalletPutAwayViewModel(
                 )
             }
 
-            // ✅ Success
             _errorMessage.value = "✅ Pallet saved successfully!"
-
-            // 🔄 Clear fields
             _inventoryLocationID.value = ""
             _palletNumber.value = ""
-
-            // Optional: if you want to auto-close the screen
             _finishScreen.value = true
         }
+
     }
 
 
